@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ***REMOVED***
+      POSTGRES_DB: NeoSupply
+    ports:
+      - "5480:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ***REMOVED***
+      PGADMIN_DEFAULT_PASSWORD: ***REMOVED***
+    ports:
+      - "9090:80"
