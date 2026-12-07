@@ -1,0 +1,9 @@
+title = "NeoSupply gitleaks config"
+
+[extend]
+useDefault = true
+
+# README contains truncated, illustrative token examples (not real credentials)
+[[allowlists]]
+description = "README example tokens"
+paths = ['''README\.md''']

@@ -8,9 +8,9 @@ services:
     container_name: neosupply-db
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ***REMOVED***
-      POSTGRES_DB: NeoSupply
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required (see .env.example)}
+      POSTGRES_DB: ${DB_NAME:-NeoSupply}
     ports:
       - "5480:5432"
     volumes:
@@ -24,8 +24,8 @@ services:
     container_name: neosupply-pgadmin
     restart: always
     environment:
-      PGADMIN_DEFAULT_EMAIL: ***REMOVED***
-      PGADMIN_DEFAULT_PASSWORD: ***REMOVED***
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?PGADMIN_DEFAULT_EMAIL is required (see .env.example)}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?PGADMIN_DEFAULT_PASSWORD is required (see .env.example)}
     ports:
       - "9090:80"
     depends_on:

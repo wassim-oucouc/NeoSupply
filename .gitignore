@@ -33,3 +33,16 @@ build/
 .vscode/
 jenkins_backup/
 jenkins_backup/
+
+### Secrets / environment ###
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+application-local.properties
+application-local.yml
+application-secrets.*

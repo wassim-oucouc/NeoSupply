@@ -24,7 +24,7 @@ pipeline {
                 script {
                     echo 'Making Maven Wrapper executable...'
             sh 'chmod 755 ./mvnw'
-            sh "./mvnw clean verify -Dspring.profiles.active=test -X"
+            sh "./mvnw clean verify -Dspring.profiles.active=test"
                 }
             }
             post {
